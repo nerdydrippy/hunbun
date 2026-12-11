@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet the Hun Bun team and get in touch.">
+  <title>Contact Us | Hun Bun</title>
+  <link rel="icon" href="images/logo-mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Hun Bun Recipe Explorer, home">
+        <img src="images/logo-mark.png" alt="" width="38" height="53" class="brand__logo">
+        <span class="brand__text">Hun Bun<small>Recipe Explorer</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+        <span class="sr-only">Open menu</span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul id="primary-menu" class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="recipe-details.html">Recipe Details</a></li>
+          <li><a href="nutrition.html">Nutrition</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+          <li>
+            <a href="recipes.html?favorites=1" class="nav-fav">
+              <span aria-hidden="true">♥</span> Favorites
+              <span class="badge" data-fav-count hidden>0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">Say hello</p>
+        <h1 id="page-title">Meet the team &amp; get in touch</h1>
+        <p>Questions, recipe ideas or a personalised meal plan? We'd love to hear from you.</p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="team-title">
+      <div class="container">
+        <h2 id="team-title" class="section-title">The team</h2>
+        <div class="team-grid">
+          <article class="team-card">
+            <h3>Tala Dawood</h3>
+            <p class="team-card__role">Computer Graphics &amp; Animation</p>
+            <a class="team-card__email" href="mailto:tal20203546@std.psut.edu.jo">✉ tal20203546@std.psut.edu.jo</a>
+          </article>
+          <article class="team-card">
+            <h3>Aleen Abdulhalem</h3>
+            <p class="team-card__role">Software Engineering</p>
+            <a class="team-card__email" href="mailto:ale20230271@std.psut.edu.jo">✉ ale20230271@std.psut.edu.jo</a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section section--tinted" aria-labelledby="form-title">
+      <div class="container contact-layout">
+        <div class="card form-card">
+          <img class="peek peek--right" src="images/monster.png" alt="" aria-hidden="true" width="120" height="64">
+          <h2 id="form-title">Request a meal plan</h2>
+          <p class="muted">Fields marked <span class="req" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="field">
+              <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" required
+                     aria-describedby="fullName-error" placeholder="e.g. Lina Haddad">
+              <p class="field__error" id="fullName-error"></p>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" required
+                       aria-describedby="email-error" placeholder="name@example.com">
+                <p class="field__error" id="email-error"></p>
+              </div>
+              <div class="field">
+                <label for="phone">Mobile <span class="field__optional">(optional)</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel"
+                       aria-describedby="phone-hint phone-error" placeholder="07X XXX XXXX">
+                <p class="field__hint" id="phone-hint">Jordanian number, e.g. 0791234567 or +962791234567</p>
+                <p class="field__error" id="phone-error"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="subject">Subject <span class="req" aria-hidden="true">*</span></label>
+              <select id="subject" name="subject" required aria-describedby="subject-error">
+                <option value="">Choose a subject…</option>
+                <option value="meal-plan">Personalised meal plan</option>
+                <option value="recipe">Recipe question</option>
+                <option value="suggestion">Suggest a recipe</option>
+                <option value="bug">Report a problem</option>
+              </select>
+              <p class="field__error" id="subject-error"></p>
+            </div>
+            <fieldset class="field radio-group" aria-describedby="goal-error">
+              <legend>Your goal <span class="req" aria-hidden="true">*</span></legend>
+              <div class="radio-options">
+                <label class="radio-pill"><input type="radio" name="goal" value="lose"> Lose weight</label>
+                <label class="radio-pill"><input type="radio" name="goal" value="maintain"> Maintain</label>
+                <label class="radio-pill"><input type="radio" name="goal" value="gain"> Build muscle</label>
+              </div>
+              <p class="field__error" id="goal-error"></p>
+            </fieldset>
+            <div class="form-row form-row--3">
+              <div class="field">
+                <label for="weight">Weight (kg) <span class="req" aria-hidden="true">*</span></label>
+                <input id="weight" name="weight" type="number" inputmode="decimal" min="30" max="250" step="0.1"
+                       required aria-describedby="weight-error" placeholder="65">
+                <p class="field__error" id="weight-error"></p>
+              </div>
+              <div class="field">
+                <label for="height">Height (cm) <span class="req" aria-hidden="true">*</span></label>
+                <input id="height" name="height" type="number" inputmode="numeric" min="100" max="230"
+                       required aria-describedby="height-error" placeholder="170">
+                <p class="field__error" id="height-error"></p>
+              </div>
+              <div class="field">
+                <label for="dob">Date of birth <span class="req" aria-hidden="true">*</span></label>
+                <input id="dob" name="dob" type="date" required aria-describedby="dob-error">
+                <p class="field__error" id="dob-error"></p>
+              </div>
+            </div>
+            <p id="bmi-output" class="bmi" aria-live="polite" hidden></p>
+            <div class="field">
+              <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="5" maxlength="500" required
+                        aria-describedby="message-count message-error"
+                        placeholder="Tell us about your preferences, allergies or questions…"></textarea>
+              <p class="field__hint" id="message-count">0 / 500 characters (minimum 20)</p>
+              <p class="field__error" id="message-error"></p>
+            </div>
+            <div class="field field--check">
+              <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
+              <label for="consent">I agree that my data may be used to answer this request. <span class="req" aria-hidden="true">*</span></label>
+            </div>
+            <p class="field__error" id="consent-error"></p>
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary">Send request</button>
+              <button type="reset" class="btn btn--ghost">Clear form</button>
+            </div>
+            <div id="form-feedback" class="form-feedback" role="alert" tabindex="-1" hidden></div>
+          </form>
+        </div>
+        <aside class="card map-card" aria-labelledby="visit-title">
+          <h2 id="visit-title">Visit us</h2>
+          <address>
+            <strong>Princess Sumaya University for Technology</strong><br>
+            Khalil Al-Saket Street, Al-Jubaiha<br>
+            Amman 11941, Jordan<br>
+            <a href="tel:+96265359949">+962 6 535 9949</a>
+          </address>
+          <div class="map-frame">
+            <iframe title="Map showing Princess Sumaya University for Technology, Amman"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=35.8690%2C32.0190%2C35.8850%2C32.0285&amp;layer=mapnik&amp;marker=32.0236%2C35.8770"
+                    loading="lazy"></iframe>
+          </div>
+          <a class="link-arrow" href="https://www.openstreetmap.org/?mlat=32.0236&amp;mlon=35.8770#map=17/32.0236/35.8770"
+             target="_blank" rel="noopener noreferrer">Open larger map <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>
+          <div class="geo-box">
+            <button id="geo-btn" type="button" class="btn btn--dark">📍 How far am I from you?</button>
+            <p id="geo-result" class="geo-result" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand brand--light">
+          <img src="images/logo-mark.png" alt="" width="38" height="53" class="brand__logo">
+          <span class="brand__text">Hun Bun<small>Recipe Explorer</small></span>
+        </a>
+        <p>A Smart Meal Planner built for the Web Development course at Princess Sumaya University for Technology.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h2 class="footer-title">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="recipes.html">All recipes</a></li>
+          <li><a href="nutrition.html">Nutrition</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">Follow us on Instagram</h2>
+        <ul class="social-links">
+          <li><a href="https://www.instagram.com/hunbun.jo/" target="_blank" rel="noopener noreferrer" aria-label="Follow Hun Bun on Instagram (opens in a new tab)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 7c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.1C14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.5 3.8 2.7S2.2 5.4 2.1 7C2 8.6 2 13.4 2.1 15c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2 9.6a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.7 3.5C8 3 11 3.1 12.4 3.1s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg>
+            <span>@hunbun.jo</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span data-year>2026</span> Hun Bun Recipe Explorer · PSUT Web Development Project. Recipe data: DummyJSON, TheMealDB, Open Food Facts.</p>
+    </div>
+  </footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

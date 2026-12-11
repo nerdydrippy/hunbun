@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live nutrition data from public recipe and food APIs.">
+  <title>Nutrition Explorer | Hun Bun</title>
+  <link rel="icon" href="images/logo-mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Hun Bun Recipe Explorer, home">
+        <img src="images/logo-mark.png" alt="" width="38" height="53" class="brand__logo">
+        <span class="brand__text">Hun Bun<small>Recipe Explorer</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+        <span class="sr-only">Open menu</span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul id="primary-menu" class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="recipe-details.html">Recipe Details</a></li>
+          <li><a href="nutrition.html" aria-current="page">Nutrition</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a href="recipes.html?favorites=1" class="nav-fav">
+              <span aria-hidden="true">♥</span> Favorites
+              <span class="badge" data-fav-count hidden>0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-hero page-hero--green" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">Live API data</p>
+        <h1 id="page-title">Nutrition Explorer</h1>
+        <p>Real-time calorie data from the DummyJSON Recipes API, plus ingredient macros from Open Food Facts.</p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="live-title">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <h2 id="live-title">Recipe calorie check</h2>
+            <p class="muted">6 random recipes fetched from the API. Press refresh for a new set.</p>
+          </div>
+          <div class="refresh-box">
+            <button id="refresh-btn" type="button" class="btn btn--primary">
+              <span class="refresh-icon" aria-hidden="true">↻</span> Refresh Data
+            </button>
+            <p id="last-updated" class="source-note" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="peek-wrap">
+          <img class="peek peek--right" src="images/monster.png" alt="" aria-hidden="true" width="120" height="64">
+          <div id="nutrition-stats" class="stats-row" aria-live="polite"></div>
+        </div>
+        <div id="live-status" role="status" class="status-message" hidden></div>
+        <div id="live-grid" class="nutri-grid" aria-busy="true"></div>
+        <ul class="legend" aria-label="Calorie level legend">
+          <li><span class="dot dot--low"></span>Light: under 300 kcal</li>
+          <li><span class="dot dot--mid"></span>Moderate: 300–499 kcal</li>
+          <li><span class="dot dot--high"></span>Hearty: 500+ kcal</li>
+        </ul>
+      </div>
+    </section>
+    <section class="section section--tinted" aria-labelledby="lookup-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="lookup-title">Ingredient nutrition lookup</h2>
+          <p class="muted">Search the Open Food Facts database for macros per 100 g.</p>
+        </div>
+        <form id="lookup-form" class="lookup-form" role="search" novalidate>
+          <label for="lookup-input" class="sr-only">Ingredient or food product</label>
+          <input id="lookup-input" type="search" placeholder="e.g. oats, hummus, greek yogurt" required minlength="2" autocomplete="off">
+          <button type="submit" class="btn btn--dark">Look up</button>
+        </form>
+        <div class="chip-row quick-picks" aria-label="Quick searches">
+          <button type="button" class="chip chip--button" data-quick="oats">Oats</button>
+          <button type="button" class="chip chip--button" data-quick="hummus">Hummus</button>
+          <button type="button" class="chip chip--button" data-quick="greek yogurt">Greek yogurt</button>
+          <button type="button" class="chip chip--button" data-quick="peanut butter">Peanut butter</button>
+          <button type="button" class="chip chip--button" data-quick="lentils">Lentils</button>
+        </div>
+        <div id="lookup-status" role="status" class="status-message" hidden></div>
+        <div id="lookup-grid" class="lookup-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand brand--light">
+          <img src="images/logo-mark.png" alt="" width="38" height="53" class="brand__logo">
+          <span class="brand__text">Hun Bun<small>Recipe Explorer</small></span>
+        </a>
+        <p>A Smart Meal Planner built for the Web Development course at Princess Sumaya University for Technology.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h2 class="footer-title">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="recipes.html">All recipes</a></li>
+          <li><a href="nutrition.html">Nutrition</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">Follow us on Instagram</h2>
+        <ul class="social-links">
+          <li><a href="https://www.instagram.com/hunbun.jo/" target="_blank" rel="noopener noreferrer" aria-label="Follow Hun Bun on Instagram (opens in a new tab)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 7c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.1C14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.5 3.8 2.7S2.2 5.4 2.1 7C2 8.6 2 13.4 2.1 15c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2 9.6a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.7 3.5C8 3 11 3.1 12.4 3.1s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg>
+            <span>@hunbun.jo</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span data-year>2026</span> Hun Bun Recipe Explorer · PSUT Web Development Project. Recipe data: DummyJSON, TheMealDB, Open Food Facts.</p>
+    </div>
+  </footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/nutrition.js"></script>
+</body>
+</html>

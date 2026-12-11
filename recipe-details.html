@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Full recipe with ingredients, steps, serving calculator and nutrition facts.">
+  <title>Recipe Details | Hun Bun</title>
+  <link rel="icon" href="images/logo-mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Hun Bun Recipe Explorer, home">
+        <img src="images/logo-mark.png" alt="" width="38" height="53" class="brand__logo">
+        <span class="brand__text">Hun Bun<small>Recipe Explorer</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+        <span class="sr-only">Open menu</span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul id="primary-menu" class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="recipe-details.html" aria-current="page">Recipe Details</a></li>
+          <li><a href="nutrition.html">Nutrition</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a href="recipes.html?favorites=1" class="nav-fav">
+              <span aria-hidden="true">♥</span> Favorites
+              <span class="badge" data-fav-count hidden>0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="details-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><span id="crumb-current" aria-current="page">Recipe</span></li>
+        </ol>
+      </nav>
+      <div id="not-found" class="empty-state" hidden>
+        <img class="empty-state__monster" src="images/monster.png" alt="" aria-hidden="true" width="160" height="85">
+        <h1>Recipe not found</h1>
+        <p>The recipe you're looking for doesn't exist or the link is broken.</p>
+        <a class="btn btn--primary" href="recipes.html">Browse all recipes</a>
+      </div>
+      <article id="recipe" class="recipe" aria-busy="true">
+        <div class="recipe__top">
+          <section class="gallery" aria-label="Recipe photos">
+            <div class="gallery__main">
+              <img id="gallery-main" src="" alt="" width="800" height="600">
+            </div>
+            <div id="gallery-thumbs" class="gallery__thumbs" role="group" aria-label="Choose a photo"></div>
+          </section>
+          <div class="recipe__summary">
+            <div class="chip-row">
+              <a id="recipe-category" class="chip" href="recipes.html">Category</a>
+              <span id="recipe-difficulty" class="chip chip--green">Easy</span>
+            </div>
+            <h1 id="recipe-title" class="recipe__title">Loading recipe…</h1>
+            <p id="recipe-description" class="recipe__desc"></p>
+            <p id="recipe-source" class="source-note" hidden></p>
+            <p id="photo-credit" class="source-note" hidden></p>
+            <p id="photo-credit" class="source-note" hidden></p>
+            <dl class="facts">
+              <div class="fact"><dt>Prep time</dt><dd id="fact-prep">–</dd></div>
+              <div class="fact"><dt>Cook time</dt><dd id="fact-cook">–</dd></div>
+              <div class="fact"><dt>Total</dt><dd id="fact-total">–</dd></div>
+              <div class="fact"><dt>Rating</dt><dd id="fact-rating">–</dd></div>
+            </dl>
+            <ul id="recipe-diets" class="tag-list" aria-label="Dietary information"></ul>
+            <div class="recipe__actions">
+              <button id="fav-button" class="btn btn--fav" type="button" aria-pressed="false">
+                <span aria-hidden="true">♥</span> <span class="fav-btn__text">Add to Favorites</span>
+              </button>
+              <button class="btn btn--ghost" type="button" onclick="window.print()">🖨 Print recipe</button>
+            </div>
+          </div>
+        </div>
+        <div class="recipe__body">
+          <section class="card ingredients" aria-labelledby="ingredients-title">
+            <div class="card__head">
+              <h2 id="ingredients-title">Ingredients</h2>
+              <p id="ingredient-progress" class="progress-text" aria-live="polite">0 of 0 ready</p>
+            </div>
+            <div class="servings" role="group" aria-labelledby="servings-label">
+              <span id="servings-label" class="servings__label">Servings</span>
+              <div class="stepper">
+                <button id="servings-minus" type="button" class="stepper__btn" aria-label="Decrease servings">−</button>
+                <output id="servings-value" class="stepper__value" aria-live="polite">4</output>
+                <button id="servings-plus" type="button" class="stepper__btn" aria-label="Increase servings">+</button>
+              </div>
+              <span class="servings__hint">Quantities update automatically (1–5)</span>
+            </div>
+            <ul id="ingredient-list" class="checklist"></ul>
+            <button id="reset-checklist" type="button" class="btn-text">Uncheck all</button>
+          </section>
+          <section class="card method" aria-labelledby="method-title">
+            <div class="card__head">
+              <h2 id="method-title">Method</h2>
+              <p class="progress-text">Tap a step to mark it done</p>
+            </div>
+            <ol id="step-list" class="steps"></ol>
+          </section>
+        </div>
+        <section class="card nutrition-panel" aria-labelledby="nutrition-title">
+          <img class="peek peek--right" src="images/monster.png" alt="" aria-hidden="true" width="120" height="64">
+          <div class="card__head">
+            <div>
+              <h2 id="nutrition-title">Nutrition facts</h2>
+              <p id="nutrition-source" class="source-note">Per serving</p>
+            </div>
+            <button id="calc-nutrition" type="button" class="btn btn--primary">
+              🧮 Calculate Nutrition
+            </button>
+          </div>
+          <div id="nutrition-grid" class="nutrition-grid"></div>
+          <div id="nutrition-result" class="nutrition-result" aria-live="polite" hidden></div>
+        </section>
+        <section class="related" aria-labelledby="related-title">
+          <h2 id="related-title">More from this category</h2>
+          <div id="related-grid" class="recipe-grid recipe-grid--3"></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand brand--light">
+          <img src="images/logo-mark.png" alt="" width="38" height="53" class="brand__logo">
+          <span class="brand__text">Hun Bun<small>Recipe Explorer</small></span>
+        </a>
+        <p>A Smart Meal Planner built for the Web Development course at Princess Sumaya University for Technology.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h2 class="footer-title">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="recipes.html">All recipes</a></li>
+          <li><a href="nutrition.html">Nutrition</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">Follow us on Instagram</h2>
+        <ul class="social-links">
+          <li><a href="https://www.instagram.com/hunbun.jo/" target="_blank" rel="noopener noreferrer" aria-label="Follow Hun Bun on Instagram (opens in a new tab)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 7c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.1C14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.5 3.8 2.7S2.2 5.4 2.1 7C2 8.6 2 13.4 2.1 15c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2 9.6a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.7 3.5C8 3 11 3.1 12.4 3.1s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg>
+            <span>@hunbun.jo</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span data-year>2026</span> Hun Bun Recipe Explorer · PSUT Web Development Project. Recipe data: DummyJSON, TheMealDB, Open Food Facts.</p>
+    </div>
+  </footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/details.js"></script>
+</body>
+</html>
